@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Startups - Karo Pitch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 5rem 0 3rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .filter-section {
+            padding: 3rem 0 1rem;
+            background: var(--bg-light);
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .startups-section {
+            padding: 3rem 0 5rem;
+            background: var(--bg-light);
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .filter-container {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>Karo<span class="highlight">Pitch</span></h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="startups.html" class="active">Startups</a></li>
+                        <li><a href="investors.html">Investors</a></li>
+                        <li><a href="apply.html" class="btn-nav">Apply Now</a></li>
+                    </ul>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Discover Innovative Startups</h1>
+            <p>Explore startups that have pitched on our platform and are looking to scale with the right investment</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Startups</button>
+                <button class="filter-btn" data-filter="saas">SaaS</button>
+                <button class="filter-btn" data-filter="d2c">D2C</button>
+                <button class="filter-btn" data-filter="edtech">EdTech</button>
+                <button class="filter-btn" data-filter="healthtech">HealthTech</button>
+                <button class="filter-btn" data-filter="fintech">FinTech</button>
+                <button class="filter-btn" data-filter="agritech">AgriTech</button>
+                <button class="filter-btn" data-filter="other">Others</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Startups Section -->
+    <section class="startups-section">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search startups by name, category, or location...">
+            </div>
+
+            <div class="startups-grid">
+                <!-- SaaS Startups -->
+                <div class="startup-card" data-category="saas">
+                    <div class="startup-logo">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="startup-badge">SaaS</div>
+                    <h3>QuickDeliver</h3>
+                    <p class="startup-category">Logistics Tech</p>
+                    <p class="startup-description">AI-powered last-mile delivery optimization platform helping e-commerce businesses reduce delivery costs by 40%.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+                        <span><i class="fas fa-calendar"></i> Series A</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="saas">
+                    <div class="startup-logo">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="startup-badge">SaaS</div>
+                    <h3>TaskFlow Pro</h3>
+                    <p class="startup-category">Productivity Software</p>
+                    <p class="startup-description">Project management tool designed specifically for Indian SMEs with multilingual support and offline capabilities.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+                        <span><i class="fas fa-calendar"></i> Seed</span>
+                    </div>
+                </div>
+
+                <!-- D2C Startups -->
+                <div class="startup-card" data-category="d2c">
+                    <div class="startup-logo">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="startup-badge">D2C</div>
+                    <h3>FreshFarm</h3>
+                    <p class="startup-category">AgriTech & D2C</p>
+                    <p class="startup-description">Farm-to-table organic produce delivery connecting farmers directly with urban consumers across tier 2 cities.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Pune</span>
+                        <span><i class="fas fa-calendar"></i> Seed</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="d2c">
+                    <div class="startup-logo">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="startup-badge">D2C</div>
+                    <h3>CraftIndia</h3>
+                    <p class="startup-category">E-commerce</p>
+                    <p class="startup-description">Marketplace for authentic handmade crafts empowering rural artisans with direct market access.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Ahmedabad</span>
+                        <span><i class="fas fa-calendar"></i> Bootstrapped</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="d2c">
+                    <div class="startup-logo">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="startup-badge">D2C</div>
+                    <h3>EthnicWear Co.</h3>
+                    <p class="startup-category">Fashion</p>
+                    <p class="startup-description">Modern ethnic fashion brand blending traditional Indian designs with contemporary styles for millennials.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Jaipur</span>
+                        <span><i class="fas fa-calendar"></i> Pre-Seed</span>
+                    </div>
+                </div>
+
+                <!-- EdTech Startups -->
+                <div class="startup-card" data-category="edtech">
+                    <div class="startup-logo">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="startup-badge">EdTech</div>
+                    <h3>SkillBoost</h3>
+                    <p class="startup-category">Education Technology</p>
+                    <p class="startup-description">Vernacular language learning platform providing skill development courses in 10+ Indian languages.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Jaipur</span>
+                        <span><i class="fas fa-calendar"></i> Pre-Seed</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="edtech">
+                    <div class="startup-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="startup-badge">EdTech</div>
+                    <h3>LearnKaro</h3>
+                    <p class="startup-category">K-12 Education</p>
+                    <p class="startup-description">Interactive learning app for students in rural areas with offline-first approach and gamified content.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Lucknow</span>
+                        <span><i class="fas fa-calendar"></i> Seed</span>
+                    </div>
+                </div>
+
+                <!-- HealthTech Startups -->
+                <div class="startup-card" data-category="healthtech">
+                    <div class="startup-logo">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="startup-badge">HealthTech</div>
+                    <h3>MediConnect</h3>
+                    <p class="startup-category">Healthcare</p>
+                    <p class="startup-description">Telemedicine platform connecting rural patients with specialists through mobile-first video consultations.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Indore</span>
+                        <span><i class="fas fa-calendar"></i> Seed</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="healthtech">
+                    <div class="startup-logo">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="startup-badge">HealthTech</div>
+                    <h3>PharmaDirect</h3>
+                    <p class="startup-category">Medical Supply Chain</p>
+                    <p class="startup-description">B2B platform streamlining medicine supply chain for pharmacy retailers in tier 2/3 cities.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Nagpur</span>
+                        <span><i class="fas fa-calendar"></i> Series A</span>
+                    </div>
+                </div>
+
+                <!-- FinTech Startups -->
+                <div class="startup-card" data-category="fintech">
+                    <div class="startup-logo">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="startup-badge">FinTech</div>
+                    <h3>PaySahayak</h3>
+                    <p class="startup-category">Financial Services</p>
+                    <p class="startup-description">Digital lending platform providing instant microloans to small businesses in tier 3 cities.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Lucknow</span>
+                        <span><i class="fas fa-calendar"></i> Series A</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="fintech">
+                    <div class="startup-logo">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="startup-badge">FinTech</div>
+                    <h3>SaveSmart</h3>
+                    <p class="startup-category">Personal Finance</p>
+                    <p class="startup-description">AI-powered savings and investment app helping young Indians build wealth through micro-investments.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                        <span><i class="fas fa-calendar"></i> Pre-Seed</span>
+                    </div>
+                </div>
+
+                <!-- AgriTech Startups -->
+                <div class="startup-card" data-category="agritech">
+                    <div class="startup-logo">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="startup-badge">AgriTech</div>
+                    <h3>FarmAssist</h3>
+                    <p class="startup-category">Agricultural Technology</p>
+                    <p class="startup-description">IoT-based precision farming solution helping farmers optimize irrigation and increase crop yields.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Nashik</span>
+                        <span><i class="fas fa-calendar"></i> Seed</span>
+                    </div>
+                </div>
+
+                <!-- Other Categories -->
+                <div class="startup-card" data-category="other">
+                    <div class="startup-logo">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="startup-badge">Logistics</div>
+                    <h3>TruckConnect</h3>
+                    <p class="startup-category">Supply Chain</p>
+                    <p class="startup-description">Truck aggregator platform connecting transporters with businesses for efficient freight movement.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                        <span><i class="fas fa-calendar"></i> Series A</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="other">
+                    <div class="startup-logo">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="startup-badge">PropTech</div>
+                    <h3>RentEasy</h3>
+                    <p class="startup-category">Real Estate</p>
+                    <p class="startup-description">Digital rental platform simplifying property rentals with transparent pricing and legal documentation.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Chennai</span>
+                        <span><i class="fas fa-calendar"></i> Seed</span>
+                    </div>
+                </div>
+
+                <div class="startup-card" data-category="other">
+                    <div class="startup-logo">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="startup-badge">FoodTech</div>
+                    <h3>CloudKitchen Hub</h3>
+                    <p class="startup-category">Food & Beverage</p>
+                    <p class="startup-description">Cloud kitchen infrastructure provider enabling food entrepreneurs to launch delivery-only brands.</p>
+                    <div class="startup-meta">
+                        <span><i class="fas fa-map-marker-alt"></i> Bangalore</span>
+                        <span><i class="fas fa-calendar"></i> Pre-Seed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Get Your Startup Featured</h2>
+                <p>Apply now to pitch your startup to investors and get featured on our platform</p>
+                <div class="cta-buttons">
+                    <a href="apply.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Apply to Pitch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Karo<span class="highlight">Pitch</span></h3>
+                    <p>Connecting India's brightest founders with investors ready to fuel the next big idea.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="startups.html">Startups</a></li>
+                        <li><a href="investors.html">Investors</a></li>
+                        <li><a href="apply.html">Apply Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Pitch Deck Guide</a></li>
+                        <li><a href="#">Funding Tips</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> hello@karopitch.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Karo Pitch. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p>A <a href="https://karostartup.com" target="_blank">KaroStartup</a> Initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.startup-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

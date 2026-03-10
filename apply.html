@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply to Pitch - Karo Pitch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 5rem 0 3rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .application-section {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .form-progress::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+
+        .progress-step {
+            background: white;
+            border: 3px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-light);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .requirements-section {
+            padding: 5rem 0;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .requirement-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .requirement-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .requirement-card h3 i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+
+        .requirement-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirement-card ul li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+
+        .requirement-card ul li i {
+            color: var(--secondary-color);
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-progress {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>Karo<span class="highlight">Pitch</span></h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="startups.html">Startups</a></li>
+                        <li><a href="investors.html">Investors</a></li>
+                        <li><a href="apply.html" class="btn-nav active">Apply Now</a></li>
+                    </ul>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Apply to Pitch Your Startup</h1>
+            <p>Take the first step towards securing funding from India's top investors</p>
+        </div>
+    </section>
+
+    <!-- Requirements -->
+    <section class="requirements-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What We're Looking For</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <h3><i class="fas fa-rocket"></i> Traction & Validation</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Product/Service in market</li>
+                        <li><i class="fas fa-check"></i> Paying customers or users</li>
+                        <li><i class="fas fa-check"></i> Revenue generation (preferred)</li>
+                        <li><i class="fas fa-check"></i> Market validation proof</li>
+                    </ul>
+                </div>
+                <div class="requirement-card">
+                    <h3><i class="fas fa-lightbulb"></i> Innovation & Impact</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Solving real problems</li>
+                        <li><i class="fas fa-check"></i> Clear value proposition</li>
+                        <li><i class="fas fa-check"></i> Unique approach or technology</li>
+                        <li><i class="fas fa-check"></i> Scalable business model</li>
+                    </ul>
+                </div>
+                <div class="requirement-card">
+                    <h3><i class="fas fa-users"></i> Team & Execution</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Committed founding team</li>
+                        <li><i class="fas fa-check"></i> Relevant domain expertise</li>
+                        <li><i class="fas fa-check"></i> Execution capability</li>
+                        <li><i class="fas fa-check"></i> Clear vision and roadmap</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="application-section">
+        <div class="container">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Startup Application Form</h2>
+
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Note:</strong> Please ensure all information is accurate. Our team will review your application within 7-10 business days.
+                </div>
+
+                <form id="applicationForm">
+                    <!-- Founder Information -->
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Founder Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="founderName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="founderName" name="founderName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="founderEmail">Email Address <span class="required">*</span></label>
+                            <input type="email" id="founderEmail" name="founderEmail" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="founderPhone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="founderPhone" name="founderPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="founderLinkedIn">LinkedIn Profile</label>
+                            <input type="url" id="founderLinkedIn" name="founderLinkedIn" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                    </div>
+
+                    <!-- Startup Information -->
+                    <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-color);">Startup Information</h3>
+
+                    <div class="form-group">
+                        <label for="startupName">Startup Name <span class="required">*</span></label>
+                        <input type="text" id="startupName" name="startupName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">Website URL</label>
+                        <input type="url" id="website" name="website" placeholder="https://yourwebsite.com">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category <span class="required">*</span></label>
+                            <select id="category" name="category" required>
+                                <option value="">Select category</option>
+                                <option value="saas">SaaS & Software</option>
+                                <option value="d2c">D2C Brand</option>
+                                <option value="edtech">EdTech</option>
+                                <option value="healthtech">HealthTech</option>
+                                <option value="fintech">FinTech</option>
+                                <option value="agritech">AgriTech</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="consumer">Consumer Tech</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stage">Current Stage <span class="required">*</span></label>
+                            <select id="stage" name="stage" required>
+                                <option value="">Select stage</option>
+                                <option value="idea">Idea Stage</option>
+                                <option value="mvp">MVP/Prototype</option>
+                                <option value="pre-revenue">Pre-Revenue</option>
+                                <option value="early-revenue">Early Revenue</option>
+                                <option value="growth">Growth Stage</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location/City <span class="required">*</span></label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="founded">Year Founded <span class="required">*</span></label>
+                            <input type="number" id="founded" name="founded" min="2000" max="2024" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tagline">One-Line Tagline <span class="required">*</span></label>
+                        <input type="text" id="tagline" name="tagline" placeholder="Describe your startup in one compelling sentence" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Detailed Description <span class="required">*</span></label>
+                        <textarea id="description" name="description" placeholder="What problem are you solving? Who are your customers? What's your solution?" required></textarea>
+                    </div>
+
+                    <!-- Business Metrics -->
+                    <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-color);">Business Metrics</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teamSize">Team Size <span class="required">*</span></label>
+                            <select id="teamSize" name="teamSize" required>
+                                <option value="">Select team size</option>
+                                <option value="1-5">1-5 members</option>
+                                <option value="6-10">6-10 members</option>
+                                <option value="11-25">11-25 members</option>
+                                <option value="26-50">26-50 members</option>
+                                <option value="50+">50+ members</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customers">Number of Customers/Users</label>
+                            <input type="text" id="customers" name="customers" placeholder="e.g., 1000 users, 50 paying customers">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="revenue">Monthly Revenue (if any)</label>
+                            <input type="text" id="revenue" name="revenue" placeholder="e.g., ₹5 Lakhs">
+                        </div>
+                        <div class="form-group">
+                            <label for="previousFunding">Previous Funding Raised</label>
+                            <select id="previousFunding" name="previousFunding">
+                                <option value="">Select option</option>
+                                <option value="none">No funding raised</option>
+                                <option value="bootstrapped">Bootstrapped</option>
+                                <option value="<10L">Less than ₹10 Lakhs</option>
+                                <option value="10-50L">₹10-50 Lakhs</option>
+                                <option value="50L-1Cr">₹50 Lakhs - 1 Crore</option>
+                                <option value="1Cr+">₹1 Crore+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Funding Details -->
+                    <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-color);">Funding Requirements</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fundingAmount">Amount Seeking to Raise <span class="required">*</span></label>
+                            <select id="fundingAmount" name="fundingAmount" required>
+                                <option value="">Select amount</option>
+                                <option value="10-25L">₹10-25 Lakhs</option>
+                                <option value="25-50L">₹25-50 Lakhs</option>
+                                <option value="50L-1Cr">₹50 Lakhs - 1 Crore</option>
+                                <option value="1-3Cr">₹1-3 Crores</option>
+                                <option value="3-5Cr">₹3-5 Crores</option>
+                                <option value="5Cr+">₹5 Crores+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="useOfFunds">Primary Use of Funds <span class="required">*</span></label>
+                            <select id="useOfFunds" name="useOfFunds" required>
+                                <option value="">Select option</option>
+                                <option value="product">Product Development</option>
+                                <option value="marketing">Marketing & Sales</option>
+                                <option value="team">Team Expansion</option>
+                                <option value="operations">Operations & Infrastructure</option>
+                                <option value="mixed">Multiple Areas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="traction">Key Traction/Achievements <span class="required">*</span></label>
+                        <textarea id="traction" name="traction" placeholder="Share your key milestones, growth metrics, customer testimonials, awards, or other achievements" required></textarea>
+                    </div>
+
+                    <!-- Pitch Deck Upload -->
+                    <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-color);">Documents</h3>
+
+                    <div class="form-group">
+                        <label for="pitchDeck">Pitch Deck <span class="required">*</span></label>
+                        <div class="file-upload" onclick="document.getElementById('pitchDeck').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p><strong>Click to upload your pitch deck</strong></p>
+                            <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem;">Accepted formats: PDF, PPT, PPTX (Max 10MB)</p>
+                            <input type="file" id="pitchDeck" name="pitchDeck" accept=".pdf,.ppt,.pptx" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Information</label>
+                        <textarea id="additionalInfo" name="additionalInfo" placeholder="Any other information you'd like to share with us..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: start; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" required style="width: auto; margin-top: 0.25rem;">
+                            <span>I confirm that all information provided is accurate and I agree to the <a href="#" style="color: var(--primary-color);">Terms & Conditions</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Karo<span class="highlight">Pitch</span></h3>
+                    <p>Connecting India's brightest founders with investors ready to fuel the next big idea.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="startups.html">Startups</a></li>
+                        <li><a href="investors.html">Investors</a></li>
+                        <li><a href="apply.html">Apply Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Pitch Deck Guide</a></li>
+                        <li><a href="#">Funding Tips</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> hello@karopitch.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Karo Pitch. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p>A <a href="https://karostartup.com" target="_blank">KaroStartup</a> Initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

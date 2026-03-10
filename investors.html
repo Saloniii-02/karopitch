@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Investors - Karo Pitch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .benefits-section {
+            padding: 5rem 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+
+        .benefit-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .process-section {
+            background: var(--bg-light);
+            padding: 5rem 0;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            position: relative;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .process-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .process-step h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .process-step p {
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .sectors-section {
+            padding: 5rem 0;
+        }
+
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .sector-tag {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.125rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .sector-tag:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .testimonials-section {
+            background: var(--text-dark);
+            color: white;
+            padding: 5rem 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-quote {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .partner-form-section {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 3rem auto 0;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>Karo<span class="highlight">Pitch</span></h2>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="startups.html">Startups</a></li>
+                        <li><a href="investors.html" class="active">Investors</a></li>
+                        <li><a href="apply.html" class="btn-nav">Apply Now</a></li>
+                    </ul>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Discover India's Next Unicorn</h1>
+            <p>Join our network of investors and get access to curated, high-potential startups across India ready for funding</p>
+            <a href="#partner-form" class="btn btn-primary btn-large">
+                <i class="fas fa-handshake"></i> Become a Partner
+            </a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Partner With Karo Pitch?</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">Access the best investment opportunities in India's startup ecosystem</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Curated Deal Flow</h3>
+                    <p>We meticulously screen and shortlist startups, so you only see high-quality opportunities that match your investment thesis.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>High Growth Potential</h3>
+                    <p>Get early access to innovative startups from across India with proven traction and scalable business models.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Beyond Metro Cities</h3>
+                    <p>Discover untapped opportunities in tier 2 and tier 3 cities where valuations are reasonable and growth is exponential.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Direct Access to Founders</h3>
+                    <p>Interact directly with founders during pitch sessions, ask questions, and understand the vision behind each startup.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Investor Network</h3>
+                    <p>Connect with other angel investors, VCs, and funding institutions to collaborate on deals and share insights.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Comprehensive Due Diligence</h3>
+                    <p>Access detailed pitch decks, financial projections, and market analysis to make informed investment decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works for Investors</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h3>Register as an Investor</h3>
+                    <p>Fill out the partnership form and join our exclusive investor network.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h3>Set Your Preferences</h3>
+                    <p>Tell us your investment focus, ticket size, and preferred sectors.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h3>Receive Curated Deals</h3>
+                    <p>Get notified about upcoming pitch events and pre-screened startups.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h3>Attend Pitch Events</h3>
+                    <p>Watch live pitches, ask questions, and evaluate opportunities.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">5</div>
+                    <h3>Connect & Invest</h3>
+                    <p>Express interest and connect directly with founders for follow-up discussions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors -->
+    <section class="sectors-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Investment Opportunities Across Sectors</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">We feature startups from diverse industries</p>
+            </div>
+            <div class="sectors-grid">
+                <div class="sector-tag">SaaS & Software</div>
+                <div class="sector-tag">D2C Brands</div>
+                <div class="sector-tag">EdTech</div>
+                <div class="sector-tag">HealthTech</div>
+                <div class="sector-tag">FinTech</div>
+                <div class="sector-tag">AgriTech</div>
+                <div class="sector-tag">E-commerce</div>
+                <div class="sector-tag">Manufacturing</div>
+                <div class="sector-tag">Logistics</div>
+                <div class="sector-tag">Consumer Tech</div>
+                <div class="sector-tag">PropTech</div>
+                <div class="sector-tag">FoodTech</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: white;">What Investors Say</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Karo Pitch has given me access to some incredible startups from tier 2 cities that I would never have discovered otherwise. The quality of curation is exceptional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Rajesh Sharma</h4>
+                            <p>Angel Investor, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"The platform makes it easy to find startups that align with my investment thesis. I've made three investments through Karo Pitch and all are performing well."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Priya Mehta</h4>
+                            <p>Venture Partner, Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"What I love about Karo Pitch is the focus on Bharat. These startups are solving real problems and have massive market potential. Great sourcing channel for investors."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Amit Verma</h4>
+                            <p>Managing Partner, Tier 2 Fund</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Form -->
+    <section class="partner-form-section" id="partner-form">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Become an Investor Partner</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">Join our network and start discovering investment opportunities</p>
+            </div>
+            <div class="form-container">
+                <form id="investorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="investorType">Investor Type *</label>
+                        <select id="investorType" name="investorType" required>
+                            <option value="">Select investor type</option>
+                            <option value="angel">Angel Investor</option>
+                            <option value="vc">Venture Capital Firm</option>
+                            <option value="corporate">Corporate VC</option>
+                            <option value="family-office">Family Office</option>
+                            <option value="hni">HNI</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="organization">Organization/Fund Name</label>
+                        <input type="text" id="organization" name="organization">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticketSize">Typical Ticket Size *</label>
+                            <select id="ticketSize" name="ticketSize" required>
+                                <option value="">Select ticket size</option>
+                                <option value="5-25L">₹5-25 Lakhs</option>
+                                <option value="25-50L">₹25-50 Lakhs</option>
+                                <option value="50L-1Cr">₹50 Lakhs - 1 Crore</option>
+                                <option value="1-5Cr">₹1-5 Crores</option>
+                                <option value="5Cr+">₹5 Crores+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stage">Preferred Stage *</label>
+                            <select id="stage" name="stage" required>
+                                <option value="">Select stage</option>
+                                <option value="pre-seed">Pre-Seed</option>
+                                <option value="seed">Seed</option>
+                                <option value="series-a">Series A</option>
+                                <option value="series-b">Series B+</option>
+                                <option value="any">Any Stage</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sectors">Preferred Sectors (Select multiple with Ctrl/Cmd)</label>
+                        <select id="sectors" name="sectors" multiple style="height: 120px;">
+                            <option value="saas">SaaS & Software</option>
+                            <option value="d2c">D2C Brands</option>
+                            <option value="edtech">EdTech</option>
+                            <option value="healthtech">HealthTech</option>
+                            <option value="fintech">FinTech</option>
+                            <option value="agritech">AgriTech</option>
+                            <option value="ecommerce">E-commerce</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="logistics">Logistics</option>
+                            <option value="consumer">Consumer Tech</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Information</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your investment focus, portfolio, or any specific requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Karo<span class="highlight">Pitch</span></h3>
+                    <p>Connecting India's brightest founders with investors ready to fuel the next big idea.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="startups.html">Startups</a></li>
+                        <li><a href="investors.html">Investors</a></li>
+                        <li><a href="apply.html">Apply Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Pitch Deck Guide</a></li>
+                        <li><a href="#">Funding Tips</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> hello@karopitch.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Karo Pitch. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p>A <a href="https://karostartup.com" target="_blank">KaroStartup</a> Initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const investorForm = document.getElementById('investorForm');
+        investorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your interest! We will review your application and get back to you within 48 hours.');
+            investorForm.reset();
+        });
+    </script>
+</body>
+</html>
